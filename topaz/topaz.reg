@@ -7,17 +7,17 @@ Windows Registry Editor Version 5.00
 "VideoCaptureAllowed"=dword:00000000
 "AudioCaptureAllowed"=dword:00000000
 "DefaultNotificationsSetting"=dword:00000002
-"DefaultSearchProviderEnabled"=dword:00000001
-"DefaultSearchProviderName"="Google"
-"DefaultSearchProviderSearchURL"="https://www.google.com/search?q={searchTerms}"
-"ManagedSearchEngines"="[{\"allow_search_engine_discovery\":false},{\"is_default\":true,\"keyword\":\"google.com\",\"name\":\"Google\",\"search_url\":\"https://www.google.com/search?q={searchTerms}\",\"suggest_url\":\"https://www.google.com/search?q={searchTerms}\"}]"
+;"DefaultSearchProviderEnabled"=dword:00000001
+;"DefaultSearchProviderName"="Google"
+;"DefaultSearchProviderSearchURL"="https://www.google.com/search?q={searchTerms}"
+;"ManagedSearchEngines"="[{\"allow_search_engine_discovery\":false},{\"is_default\":true,\"keyword\":\"google.com\",\"name\":\"Google\",\"search_url\":\"https://www.google.com/search?q={searchTerms}\",\"suggest_url\":\"https://www.google.com/search?q={searchTerms}\"}]"
 "DefaultAutomaticDownloadsSetting"=-
 "DefaultFileSystemReadGuardSetting"=dword:00000002
 "DefaultFileSystemWriteGuardSetting"=dword:00000002
 "DefaultWebUsbGuardSetting"=dword:00000002
 "DefaultClipboardSetting"=dword:00000002
 "DefaultJavaScriptJitSetting"=dword:00000002
-"Disable3DAPIs"=dword:00000001
+"Disable3DAPIs"=dword:00000000 ; need for maps
 "SmartScreenEnabled"=dword:00000000
 "ScarewareBlockerProtectionEnabled"=dword:00000000
 "TyposquattingCheckerEnabled"=dword:00000000
@@ -29,7 +29,7 @@ Windows Registry Editor Version 5.00
 "BuiltInAIAPIsEnabled"=dword:00000000
 ;"DefaultBrowserSettingEnabled"=dword:00000001
 "StartupBoostEnabled"=dword:00000000
-"DeveloperToolsAvailability"=dword:00000002
+"DeveloperToolsAvailability"=dword:00000001
 "SSLErrorOverrideAllowed"=dword:00000001
 "ConfigureShare"=dword:00000000
 "DefaultIdleDetectionSetting"=dword:00000002
@@ -62,6 +62,10 @@ Windows Registry Editor Version 5.00
 ; makes new tab page entirely blank
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\JavaScriptBlockedForUrls]
 "1"="ntp.msn.com"
+
+; allow ubol for adblocking in yt pwa in separate profile
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallAllowlist]
+"1"="cimighlppcgcoapaliogpjjdehbnofhn"
 
 ; this key is false by default, which allows other users or
 ; programs to spy on your browsing. we fix that here:
