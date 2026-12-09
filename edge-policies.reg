@@ -1,0 +1,366 @@
+Windows Registry Editor Version 5.00
+
+;;;
+;# Microsoft Edge policies configured for privacy and security
+;;;
+;# This file aims to mimic the official Microsoft Edge policies documentation page in format.
+;# A link for each section is provided to allow quick access to policy documentation.
+;# Policies are ordered as listed on the documentation page, under the section to which they belong and in alphabetical order.
+;# The Edge key header is added to the top of each section because of the way registry files are processed,
+;# we can't have a nicely structured file like this otherwise because newlines between keys breaks file parsing in regedit.
+;# The majority of policy definitions come from Tommy (https://github.com/TommyTran732/Microsoft-Edge-Policies).
+;# New policy additions may not be available in your current version of Microsoft Edge, sometimes they are for newer versions.
+;# Relevant policies are added as they become available.
+;# If a policy configuration here is disagreeable to you, you may change it. See policy-editing-tips.md for help with this.
+;# Please consider the privacy and security implications of your changes.
+;# Thank you Tommy, Dracus, and Asterisk.
+;;;
+
+
+;# Accessibility
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#accessibility
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Address Bar
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#address-bar
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Application Guard settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#application-guard-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Cast
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#cast
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EnableMediaRouter"=dword:00000001
+
+
+;# Certificate management settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#certificate-management-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"CACertificateManagementAllowed"=dword:00000002
+"CAPlatformIntegrationEnabled"=dword:00000000
+
+
+;# Connector
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#connector
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Content settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#content-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+;AutomaticFullscreenBlockedForUrls -> See "Subkey definitions"
+;CookiesBlockedForUrls -> See "Subkey definitions"
+"DefaultCookiesSetting"=dword:00000004
+"DefaultGeolocationSetting"=dword:00000002
+"DefaultIdleDetectionSetting"=dword:00000002
+"DefaultInsecureContentSetting"=dword:00000002
+"DefaultLocalFontsSetting"=dword:00000002
+
+
+;# Copilot
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#copilot
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Cryptography compliance policies
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#cryptography-compliance-policies
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Default search provider
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#default-search-provider
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Diagnostic Data
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#diagnostic-data
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Downloads
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#downloads
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Edge Website Typo Protection settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#edge-website-typo-protection-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Edge Workspaces settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#edge-workspaces-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Enhanced Security Mode
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#enhanced-security-mode
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Experimentation
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#experimentation
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Extensions
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#extensions
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Games settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#games-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Generative AI
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#generative-ai
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# HTTP authentication
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#http-authentication
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Identity and sign-in
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#identity-and-sign-in
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Idle Browser Actions
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#idle-browser-actions
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Immersive Reader settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#immersive-reader-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Import
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#import
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Internet Explorer Mode
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#internet-explorer-mode
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Kiosk Mode settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#kiosk-mode-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Manageability
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#manageability
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Microsoft Office
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#microsoft-office
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Native Messaging
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#native-messaging
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Network settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#network-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# PDF Reader
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#pdf-reader
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Password manager and protection
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#password-manager-and-protection
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Performance
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#performance
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Permit or deny screen capture
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#permit-or-deny-screen-capture
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Personalization
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#personalization
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Printing
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#printing
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Private Network Request Settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#private-network-request-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Profile settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#profile-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Protected Content
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#protected-content
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Proxy server
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#proxy-server
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Related Website Sets Settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#related-website-sets-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Relaunch
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#relaunch
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Remix settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#remix-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Scareware Blocker settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#scareware-blocker-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Sleeping tabs settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#sleeping-tabs-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# SmartScreen settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#smartscreen-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Startup, home page and new tab page
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#startup-home-page-and-new-tab-page
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# WebRtc settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#webrtc-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Additional
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#additional
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+;;;
+
+;# Subkey definitions
+;# These need to be defined here due to the way registry files are processed
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\AutomaticFullscreenBlockedForUrls]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CookiesBlockedForUrls]
+"1"="ntp.msn.com"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\LocalNetworkBlockedForUrls]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\LoopbackNetworkBlockedForUrls]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\NativeMessagingBlocklist]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\TLSCipherSuiteDenyList]
+"1"="0xc013"
+"2"="0xc014"
+"3"="0x009c"
+"4"="0x009d"
+"5"="0x002f"
+"6"="0x0035"
+
+
+;# Other (not belonging to Edge policy documentation but related or imperative to browser security)
+;# https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/04/access-check-enhancements-to-prevent-unauthorized-disclosure-of-file-paths
+;#
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Policies]
+"EnforceDirectoryChangeNotificationPermissionCheck"=dword:00000001
+
+
+;;;
+;# Resources
+;;;
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-beta-channel
+;# https://github.com/topaz8/windows-edge-policies
+;# https://github.com/TommyTran732/Microsoft-Edge-Policies
+;# edge://policy
+;# edge://version
+;;;
