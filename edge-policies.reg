@@ -349,6 +349,10 @@ Windows Registry Editor Version 5.00
 ;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#remix-settings
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"RemixAvailability"=dword:00000000
+"RemixBulkExtractionAllowed"=dword:00000000
+"RemixCustomRemixesAllowed"=dword:00000000
+;RemixDomainBlocklist -> See "Subkey definitions"
 
 
 ;# Scareware Blocker settings
@@ -408,10 +412,13 @@ Windows Registry Editor Version 5.00
 "AutofillCreditCardEnabled"=dword:00000000
 "AutofillMembershipsEnabled"=dword:00000000
 "BlockThirdPartyCookies"=dword:00000001
+"BlueprintGWAAvailability"=dword:00000000
 "BrowserCodeIntegritySetting"=dword:00000002
 "BrowserNetworkTimeQueriesEnabled"=dword:00000000
 "BrowserSignin"=dword:00000000
 "ClearCachedImagesAndFilesOnExit"=dword:00000001
+"ComponentUpdatesEnabled"=dword:00000001
+"ComponentUpdatesMode"=dword:00000000
 "ComposeInlineEnabled"=dword:00000000
 "ConfigureDoNotTrack"=dword:00000000
 "ConfigureOnlineTextToSpeech"=dword:00000000
@@ -482,6 +489,7 @@ Windows Registry Editor Version 5.00
 "UploadFromPhoneEnabled"=dword:00000000
 "VisualSearchEnabled"=dword:00000000
 "WalletDonationEnabled"=dword:00000000
+"XSLTEnabled"=dword:00000000
 
 ;;;
 
@@ -492,6 +500,9 @@ Windows Registry Editor Version 5.00
 "1"="*"
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CookiesBlockedForUrls]
 "1"="ntp.msn.com"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CopilotBrowserUseAllowList]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CopilotBrowserUseBlockList]
+"1"="*"
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist]
 "1"="*"
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\LocalNetworkBlockedForUrls]
@@ -499,6 +510,8 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\LoopbackNetworkBlockedForUrls]
 "1"="*"
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\NativeMessagingBlocklist]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\RemixDomainBlocklist]
 "1"="*"
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\TLSCipherSuiteDenyList]
 "1"="0xc013"
