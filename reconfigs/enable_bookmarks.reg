@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+; Tommy's default is to block adding, removing, or modifying favorites/bookmarks
+; this will re-enable that functionality.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EditFavoritesEnabled"=dword:00000001

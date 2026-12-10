@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; our default is to block successive file download attempts from sites.
+; applying this policy will reset the policy to its default behavior,
+; which is that a gesture is required to allow additional downloads.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DefaultAutomaticDownloadsSetting"=-

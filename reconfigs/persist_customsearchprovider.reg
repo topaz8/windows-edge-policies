@@ -1,0 +1,16 @@
+Windows Registry Editor Version 5.00
+
+; these policies enforce your custom search provider across updates.
+; microsoft likes to reset the default search provider to bing on each update,
+; disregarding your previous choice of search provider.
+; note to microsoft: STOP doing this.
+
+; todo:
+; take user choice in script (integer that corresponds with major search provider) and modify this file
+; with search provider's info
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DefaultSearchProviderEnabled"=dword:00000001
+"DefaultSearchProviderName"="Google"
+"DefaultSearchProviderSearchURL"="https://www.google.com/search?q={searchTerms}"
+"ManagedSearchEngines"="[{\"allow_search_engine_discovery\":false},{\"is_default\":true,\"keyword\":\"google.com\",\"name\":\"Google\",\"search_url\":\"https://www.google.com/search?q={searchTerms}\",\"suggest_url\":\"https://www.google.com/search?q={searchTerms}\"}]"
