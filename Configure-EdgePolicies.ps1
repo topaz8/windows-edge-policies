@@ -1,11 +1,3 @@
-<#
-TODO:
-
-map major search providers to a number, present this to the user
-take user choice, rewrite persist_customsearchprovider.reg with
-that search provider's information
-#>
-
 function Check-IfAdmin {
     net session *>$null
 
@@ -24,7 +16,9 @@ function Check-FilesExist {
         ".\reconfigs\enable_webgl.reg",
         ".\reconfigs\enable_webusb.reg",
         ".\reconfigs\persist_cookies.reg",
-        ".\reconfigs\persist_customsearchprovider.reg",
+        ".\reconfigs\persist_customsearchprovider_google.reg",
+        ".\reconfigs\persist_customsearchprovider_ddg.reg",
+        ".\reconfigs\persist_customsearchprovider_brave.reg",
         ".\reconfigs\unset_autodownloads.reg"
     )
 
@@ -205,10 +199,33 @@ function Apply-PolicyReconfigurations {
     do {
         $answer = Read-Host "Do you want a custom search provider? Your choice will persist between Edge updates. [y|n]"
         if ($answer -eq 'y' -or $answer -eq 'Y') {
-            # todo: present user a list of major search providers corresponding to a number
-            # take user choice and rewrite persist_customsearchprovider.reg with that
-            # provider's info
-            reg import ".\reconfigs\persist_customsearchprovider.reg" *>$null
+            Write-Host "Please make a selection:"
+            Write-Host "`t(1) Google"
+            Write-Host "`t(2) DuckDuckGo"
+            Write-Host "`t(3) Brave"
+
+            $answerIsValid = $false
+            do {
+                $answer = (Read-Host "Selection").Trim()
+                switch ($answer) {
+                    "1" {
+                        reg import ".\reconfigs\persist_customsearchprovider_google.reg" *>$null
+                        $answerIsValid = $true
+                    }
+                    "2" {
+                        reg import ".\reconfigs\persist_customsearchprovider_ddg.reg" *>$null
+                        $answerIsValid = $true
+                    }
+                    "3" {
+                        reg import ".\reconfigs\persist_customsearchprovider_brave.reg" *>$null
+                        $answerIsValid = $true
+                    }
+                    default {
+                        Write-Host "Invalid answer."
+                    }
+                }
+            } until ($answerIsValid)
+
             break
         }
         elseif ($answer -eq 'n' -or $answer -eq 'N') {
