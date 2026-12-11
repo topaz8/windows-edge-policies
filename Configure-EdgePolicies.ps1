@@ -90,151 +90,107 @@ function Apply-BasePolicies {
 }
 
 function Apply-PolicyReconfigurations {
+    function Ask-Question {
+        param(
+            [Parameter(Mandatory)]
+            [string]$Question,
+
+            [Parameter(Mandatory)]
+            [string]$ReconfigFile
+        )
+
+        do {
+            $answer = (Read-Host "$Question").Trim()
+            if ($answer -eq 'y' -or $answer -eq 'Y') {
+                reg import "$ReconfigFile" *>$null
+                break
+            }
+            elseif ($answer -eq 'n' -or $answer -eq 'N') {
+                break
+            }
+            else {
+                Write-Host "Invalid answer: $answer"
+            }
+        } while ($answer -notmatch "^[YyNn]$")
+    }
+
+    # todo: try to better this or try to incorporate into Ask-Question
+    function Ask-SearchProviderQuestion {
+        param(
+            [Parameter(Mandatory)]
+            [string]$Question
+        )
+
+        $searchProviders = @(
+            ".\reconfigs\persist_customsearchprovider_google.reg",
+            ".\reconfigs\persist_customsearchprovider_ddg.reg",
+            ".\reconfigs\persist_customsearchprovider_brave.reg"
+        )
+
+        do {
+            $answer = Read-Host "$Question"
+            if ($answer -eq 'y' -or $answer -eq 'Y') {
+                Write-Host "Please make a selection:"
+                Write-Host "`t(1) Google"
+                Write-Host "`t(2) DuckDuckGo"
+                Write-Host "`t(3) Brave"
+
+                $answerIsValid = $false
+                do {
+                    $answer = (Read-Host "Selection").Trim()
+                    switch ($answer) {
+                        "1" { # google
+                            reg import $searchProviders[0] *>$null
+                            $answerIsValid = $true
+                        }
+                        "2" { # ddg
+                            reg import $searchProviders[1] *>$null
+                            $answerIsValid = $true
+                        }
+                        "3" { # brave
+                            reg import $searchProviders[2] *>$null
+                            $answerIsValid = $true
+                        }
+                        default {
+                            Write-Host "Invalid answer."
+                        }
+                    }
+                } until ($answerIsValid)
+
+                break
+            }
+            elseif ($answer -eq 'n' -or $answer -eq 'N') {
+                break
+            }
+            else {
+                Write-Host "Invalid answer: $answer"
+            }
+        } while ($answer -notmatch "^[YyNn]$")
+    }
+
     # bookmarks
-    do {
-        $answer = Read-Host "Enable bookmarks? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\enable_bookmarks.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Enable bookmarks? [y|n]" -ReconfigFile ".\reconfigs\enable_bookmarks.reg"
 
     # dev tools
-    do {
-        $answer = Read-Host "Enable Developer Tools? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\enable_devtools.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Enable Developer Tools? [y|n]" -ReconfigFile ".\reconfigs\enable_devtools.reg"
 
     # webgl
-    do {
-        $answer = Read-Host "Enable WebGL? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\enable_webgl.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Enable WebGL? [y|n]" -ReconfigFile ".\reconfigs\enable_webgl.reg"
 
     # mssync
-    do {
-        $answer = Read-Host "Enable Microsoft Sync services? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\enable_mssync.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Enable Microsoft Sync services? [y|n]" -ReconfigFile ".\reconfigs\enable_mssync.reg"
 
     # webusb
-    do {
-        $answer = Read-Host "Enable WebUSB? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\enable_webusb.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Enable WebUSB? [y|n]" -ReconfigFile ".\reconfigs\enable_webusb.reg"
 
     # cookies
-    do {
-        $answer = Read-Host "Enable persistent cookies? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\persist_cookies.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Enable persistent cookies? [y|n]" -ReconfigFile ".\reconfigs\persist_cookies.reg"
 
     # auto downloads
-    do {
-        $answer = Read-Host "Reset Automatic Downloads to default behavior? [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            reg import ".\reconfigs\unset_autodownloads.reg" *>$null
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-Question -Question "Reset Automatic Downloads to default behavior? [y|n]" -ReconfigFile ".\reconfigs\unset_autodownloads.reg"
 
     # search provider
-    do {
-        $answer = Read-Host "Do you want a custom search provider? Your choice will persist between Edge updates. [y|n]"
-        if ($answer -eq 'y' -or $answer -eq 'Y') {
-            Write-Host "Please make a selection:"
-            Write-Host "`t(1) Google"
-            Write-Host "`t(2) DuckDuckGo"
-            Write-Host "`t(3) Brave"
-
-            $answerIsValid = $false
-            do {
-                $answer = (Read-Host "Selection").Trim()
-                switch ($answer) {
-                    "1" {
-                        reg import ".\reconfigs\persist_customsearchprovider_google.reg" *>$null
-                        $answerIsValid = $true
-                    }
-                    "2" {
-                        reg import ".\reconfigs\persist_customsearchprovider_ddg.reg" *>$null
-                        $answerIsValid = $true
-                    }
-                    "3" {
-                        reg import ".\reconfigs\persist_customsearchprovider_brave.reg" *>$null
-                        $answerIsValid = $true
-                    }
-                    default {
-                        Write-Host "Invalid answer."
-                    }
-                }
-            } until ($answerIsValid)
-
-            break
-        }
-        elseif ($answer -eq 'n' -or $answer -eq 'N') {
-            break
-        }
-        else {
-            Write-Host "Invalid answer: $answer"
-        }
-    } while ($answer -notmatch "^[YyNn]$")
+    Ask-SearchProviderQuestion -Question "Do you want a custom search provider? Your choice will persist between Edge updates. [y|n]"
 }
 
 Check-IfAdmin
