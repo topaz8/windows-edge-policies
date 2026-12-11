@@ -103,6 +103,7 @@ function Apply-PolicyReconfigurations {
             $answer = (Read-Host "$Question").Trim()
             if ($answer -eq 'y' -or $answer -eq 'Y') {
                 reg import "$ReconfigFile" *>$null
+                Write-ConfigFromAnswers -ChosenReconfigFile "$ReconfigFile"
                 break
             }
             elseif ($answer -eq 'n' -or $answer -eq 'N') {
@@ -141,14 +142,17 @@ function Apply-PolicyReconfigurations {
                     switch ($answer) {
                         "1" { # google
                             reg import $searchProviders[0] *>$null
+                            $ReconfigFile = $searchProviders[0]
                             $answerIsValid = $true
                         }
                         "2" { # ddg
                             reg import $searchProviders[1] *>$null
+                            $ReconfigFile = $searchProviders[1]
                             $answerIsValid = $true
                         }
                         "3" { # brave
                             reg import $searchProviders[2] *>$null
+                            $ReconfigFile = $searchProviders[2]
                             $answerIsValid = $true
                         }
                         default {
@@ -157,6 +161,7 @@ function Apply-PolicyReconfigurations {
                     }
                 } until ($answerIsValid)
 
+                Write-ConfigFromAnswers -ChosenReconfigFile "$ReconfigFile"
                 break
             }
             elseif ($answer -eq 'n' -or $answer -eq 'N') {
@@ -166,6 +171,32 @@ function Apply-PolicyReconfigurations {
                 Write-Host "Invalid answer: $answer"
             }
         } while ($answer -notmatch "^[YyNn]$")
+    }
+
+    function Write-ConfigFromAnswers {
+        param(
+            [Parameter(Mandatory)]
+            [string]$ChosenReconfigFile
+        )
+
+        $customConfigFile = "${env:ProgramData}\RegistryBackups\custom_edge_policies.reg"
+
+        $regFileHeader = @(
+            'Windows Registry Editor Version 5.00',
+            '',
+            '[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]'
+        )
+
+        # rewrite custom config file every script run
+        # if you have an existing config please move it
+        if (-not $script:customConfigFileInitialized) {
+            Set-Content -Path "$customConfigFile" -Value $regFileHeader
+            # maybe Write-Host here telling user where config file is stored
+            $script:customConfigFileInitialized = $true
+        }
+
+        (Select-String -Path "$ChosenReconfigFile" -Pattern '^"').Line |
+            Add-Content -Path $customConfigFile
     }
 
     # bookmarks
