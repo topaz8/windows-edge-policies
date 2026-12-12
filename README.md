@@ -19,6 +19,8 @@ Or open regedit, navigate to `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Micr
 ## Applying policies
 Just double-click the registry files in this repository. It's that simple.
 
+[edge-policies.reg](edge-policies.reg) is the main policy file. In [topaz](topaz) I keep my personal policy file. It is meant for my use only, you don't have to use it.
+
 Policies that may cause friction for most users have their own re-configuration file, stored in [reconfigs](reconfigs), that contain the setting you may want instead of the default policy.
 
 You may also use `Configure-EdgePolicies.ps1` to automate this for you. As a bonus it will save your choices to your very own config file that you can apply after each new release. To run this script you will need to run it as Administrator, and run it like so: `Set-ExecutionPolicy -ExecutionPolicy Bypass -File Configure-EdgePolicies.ps1`
