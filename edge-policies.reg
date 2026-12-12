@@ -1,0 +1,565 @@
+Windows Registry Editor Version 5.00
+
+;;;
+;# Microsoft Edge policies configured for privacy and security
+;;;
+;# This file aims to mimic the official Microsoft Edge policies documentation page in format.
+;# A link for each section is provided to allow quick access to policy documentation.
+;# Policies are ordered as listed on the documentation page, under the section to which they belong and in alphabetical order.
+;# The Edge key header is added to the top of each section because of the way registry files are processed,
+;# we can't have a nicely structured file like this otherwise because newlines between keys breaks file parsing in regedit.
+;# The majority of policy definitions come from Tommy (https://github.com/TommyTran732/Microsoft-Edge-Policies).
+;# New policy additions may not be available in your current version of Microsoft Edge, sometimes they are for newer versions.
+;# Relevant policies are added as they become available.
+;# If a policy configuration here is disagreeable to you, you may change it. See policy-editing-tips.md for help with this.
+;# Please consider the privacy and security implications of your changes.
+;# Thank you Tommy, Dracus, and Asterisk.
+;;;
+
+
+;# Accessibility
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#accessibility
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"AccessibilityImageLabelsEnabled"=dword:00000000
+
+
+;# Address Bar
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#address-bar
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"AddressBarTrendingSuggestEnabled"=dword:00000000
+"AddressBarWorkSearchResultsEnabled"=dword:00000000
+
+
+;# Application Guard settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#application-guard-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Cast
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#cast
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EnableMediaRouter"=dword:00000001
+
+
+;# Certificate management settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#certificate-management-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"CACertificateManagementAllowed"=dword:00000002
+"CAPlatformIntegrationEnabled"=dword:00000000
+
+
+;# Connector
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#connector
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Content settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#content-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+;AutomaticFullscreenBlockedForUrls -> See "Subkey definitions"
+;CookiesBlockedForUrls -> See "Subkey definitions"
+"DefaultAutomaticDownloadsSetting"=dword:00000002
+"DefaultCookiesSetting"=dword:00000004
+"DefaultFileSystemReadGuardSetting"=dword:00000002
+"DefaultFileSystemWriteGuardSetting"=dword:00000002
+"DefaultGeolocationSetting"=dword:00000002
+"DefaultIdleDetectionSetting"=dword:00000002
+"DefaultInsecureContentSetting"=dword:00000002
+"DefaultJavaScriptJitSetting"=dword:00000002
+"DefaultLocalFontsSetting"=dword:00000002
+"DefaultPopupsSetting"=dword:00000002
+"DefaultWebBluetoothGuardSetting"=dword:00000002
+"DefaultWebHidGuardSetting"=dword:00000002
+"DefaultWebUsbGuardSetting"=dword:00000002
+"DefaultWindowManagementSetting"=dword:00000002
+"ShowPDFDefaultRecommendationsEnabled"=dword:00000000
+"SpotlightExperiencesAndRecommendationsEnabled"=dword:00000000
+
+
+;# Copilot
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#copilot
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"CopilotPageContext"=dword:00000000
+"EdgeCopilotEnabled"=dword:00000000
+"EdgeEntraCopilotPageContext"=dword:00000000
+"Microsoft365CopilotChatIconEnabled"=dword:00000000
+
+
+;# Cryptography compliance policies
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#cryptography-compliance-policies
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"PreferSlowCiphers"="cnsa"
+"PreferSlowKexAlgorithms"="cnsa2"
+
+
+;# Default search provider
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#default-search-provider
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"NewTabPageSearchBox"="redirect"
+
+
+;# Diagnostic Data
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#diagnostic-data
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DiagnosticData"=dword:00000000
+"UrlDiagnosticDataEnabled"=dword:00000000
+
+
+;# Downloads
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#downloads
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Edge Website Typo Protection settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#edge-website-typo-protection-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"TyposquattingCheckerEnabled"=dword:00000000
+
+
+;# Edge Workspaces settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#edge-workspaces-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EdgeWorkspacesEnabled"=dword:00000000
+
+
+;# Enhanced Security Mode
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#enhanced-security-mode
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EnhanceSecurityMode"=dword:00000002
+
+
+;# Experimentation
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#experimentation
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"FeatureFlagOverridesControl"=dword:00000001
+
+
+;# Extensions
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#extensions
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"BlockExternalExtensions"=dword:00000001
+"EdgeSafeHostingExtensionEnabled"=dword:00000000
+;ExtensionInstallBlocklist -> See "Subkey definitions"
+"ExtensionManifestV2Availability"=dword:00000001
+
+
+;# Games settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#games-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Generative AI
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#generative-ai
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"AIGenThemesEnabled"=dword:00000000
+"GenAILocalFoundationalModelSettings"=dword:00000001
+
+
+;# HTTP authentication
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#http-authentication
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"BasicAuthOverHttpEnabled"=dword:00000000
+
+
+;# Identity and sign-in
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#identity-and-sign-in
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EdgeOpenExternalLinksWithAppSpecifiedProfile"=dword:00000000
+"GuidedSwitchEnabled"=dword:00000000
+"NonMicrosoftAccountSignInEnabled"=dword:00000000
+"ProactiveAuthWorkflowEnabled"=dword:00000000
+"SeamlessWebToBrowserSignInEnabled"=dword:00000000
+"WebToBrowserSignInEnabled"=dword:00000000
+
+
+;# Idle Browser Actions
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#idle-browser-actions
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Immersive Reader settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#immersive-reader-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Import
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#import
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"ImportAutofillFormData"=dword:00000000
+"ImportBrowserSettings"=dword:00000000
+"ImportCookies"=dword:00000000
+"ImportExtensions"=dword:00000000
+"ImportFavorites"=dword:00000000
+"ImportHistory"=dword:00000000
+"ImportHomepage"=dword:00000000
+"ImportOnEachLaunch"=dword:00000000
+"ImportOpenTabs"=dword:00000000
+"ImportPaymentInfo"=dword:00000000
+"ImportSavedPasswords"=dword:00000000
+"ImportSearchEngine"=dword:00000000
+"ImportShortcuts"=dword:00000000
+"ImportStartupPageSettings"=dword:00000000
+
+
+;# Internet Explorer Mode
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#internet-explorer-mode
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Kiosk Mode settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#kiosk-mode-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Manageability
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#manageability
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"EdgeManagementEnabled"=dword:00000000
+"MAMEnabled"=dword:00000000
+
+
+;# Microsoft Office
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#microsoft-office
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"QuickViewOfficeFilesEnabled"=dword:00000000
+
+
+;# Native Messaging
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#native-messaging
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+;NativeMessagingBlocklist -> See "Subkey definitions"
+
+
+;# Network settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#network-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"AdditionalDnsQueryTypesEnabled"=dword:00000001
+"DnsOverHttpsMode"="automatic"
+;LocalNetworkBlockedForUrls -> See "Subkey definitions"
+;LoopbackNetworkBlockedForUrls -> See "Subkey definitions"
+"NetworkPredictionOptions"=dword:00000002
+
+
+;# PDF Reader
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#pdf-reader
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"NewPDFReaderEnabled"=dword:00000000
+"PDFSecureMode"=dword:00000001
+"ShowAcrobatSubscriptionButton"=dword:00000000
+
+
+;# Password manager and protection
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#password-manager-and-protection
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"PasswordManagerEnabled"=dword:00000000
+
+
+;# Performance
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#performance
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"PinBrowserEssentialsToolbarButton"=dword:00000000
+"StartupBoostEnabled"=dword:00000000
+
+
+;# Permit or deny screen capture
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#permit-or-deny-screen-capture
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DisableScreenshots"=dword:00000001
+"WebCaptureEnabled"=dword:00000000
+
+
+;# Personalization
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#personalization
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"PersonalizationReportingEnabled"=dword:00000000
+"PersonalizeTopSitesInCustomizeSidebarEnabled"=dword:00000000
+
+
+;# Printing
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#printing
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Private Network Request Settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#private-network-request-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Profile settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#profile-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Protected Content
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#protected-content
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"ProtectedContentIdentifiersAllowed"=dword:00000000
+
+
+;# Proxy server
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#proxy-server
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Related Website Sets Settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#related-website-sets-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"RelatedWebsiteSetsEnabled"=dword:00000000
+
+
+;# Relaunch
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#relaunch
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# Remix settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#remix-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"RemixAvailability"=dword:00000000
+"RemixBulkExtractionAllowed"=dword:00000000
+"RemixCustomRemixesAllowed"=dword:00000000
+;RemixDomainBlocklist -> See "Subkey definitions"
+
+
+;# Scareware Blocker settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#scareware-blocker-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"ScarewareBlockerBlocksDetectedSitesEnabled"=dword:00000001
+"ScarewareBlockerProtectionEnabled"=dword:00000000
+"ScarewareBlockerSendDetectedSitesToSmartScreenEnabled"=dword:00000001
+
+
+;# Sleeping tabs settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#sleeping-tabs-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+
+
+;# SmartScreen settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#smartscreen-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"SmartScreenEnabled"=dword:00000000
+
+
+;# Startup, home page and new tab page
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#startup-home-page-and-new-tab-page
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"NewTabPageAllowedBackgroundTypes"=dword:00000003
+"NewTabPageAppLauncherEnabled"=dword:00000000
+"NewTabPageBingChatEnabled"=dword:00000000
+"NewTabPageContentEnabled"=dword:00000000
+"NewTabPageHideDefaultTopSites"=dword:00000001
+"NewTabPagePrerenderEnabled"=dword:00000000
+"NewTabPageQuickLinksEnabled"=dword:00000000
+
+
+;# WebRtc settings
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#webrtc-settings
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"WebRtcLocalhostIpHandling"="DisableNonProxiedUdp"
+
+
+;# Additional
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#additional
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"AdditionalSearchBoxEnabled"=dword:00000000
+"AddressBarClipboardSuggestEnabled"=dword:00000000
+"AdsSettingForIntrusiveAdsSites"=dword:00000002
+"AllowBackForwardCacheForCacheControlNoStorePageEnabled"=dword:00000000
+"AllowBrowsingWithCopilot"=dword:00000000
+"AlternateErrorPagesEnabled"=dword:00000000
+"AudioSandboxEnabled"=dword:00000001
+"AutoLaunchProtocolsComponentEnabled"=dword:00000000
+"AutofillAddressEnabled"=dword:00000000
+"AutofillCreditCardEnabled"=dword:00000000
+"AutofillMembershipsEnabled"=dword:00000000
+"AutoplayAllowed"=dword:00000000
+"BackgroundModeEnabled"=dword:00000000
+"BlockThirdPartyCookies"=dword:00000001
+"BlueprintGWAAvailability"=dword:00000000
+"BrowserCodeIntegritySetting"=dword:00000002
+"BrowserNetworkTimeQueriesEnabled"=dword:00000000
+"BrowserSignin"=dword:00000000
+"BuiltInAIAPIsEnabled"=dword:00000000
+"ClearCachedImagesAndFilesOnExit"=dword:00000001
+"ClickOnceEnabled"=dword:00000000
+"ComponentUpdatesEnabled"=dword:00000001
+"ComponentUpdatesMode"=dword:00000000
+"ComposeInlineEnabled"=dword:00000000
+"ConfigureDoNotTrack"=dword:00000000
+"ConfigureOnlineTextToSpeech"=dword:00000000
+"ConfigureShare"=dword:00000001
+"CopilotAddressBarSuggestionsEnabled"=dword:00000000
+;CopilotBrowserUseAllowList -> See "Subkey definitions"
+;CopilotBrowserUseBlockList -> See "Subkey definitions"
+"CopilotCoworkToolActionsEnabled"=dword:00000000
+"CopilotNewTabPageEnabled"=dword:00000000
+"DefaultBrowserSettingsCampaignEnabled"=dword:00000000
+"DefaultClipboardSetting"=dword:00000002
+"DefaultSensorsSetting"=dword:00000002
+"DefaultSerialGuardSetting"=dword:00000002
+"DefaultShareAdditionalOSRegionSetting"=dword:00000002
+"DeveloperToolsAvailability"=dword:00000002
+"Disable3DAPIs"=dword:00000001
+"DynamicCodeSettings"=dword:00000001
+"Edge3PSerpTelemetryEnabled"=dword:00000000
+"EdgeAutofillMlEnabled"=dword:00000000
+"EdgeCollectionsEnabled"=dword:00000000
+"EdgeEDropEnabled"=dword:00000000
+"EdgeHistoryAISearchEnabled"=dword:00000000
+"EdgeReadingModeServiceBasedExtractionEnabled"=dword:00000000
+"EdgeShoppingAssistantEnabled"=dword:00000000
+"EdgeWalletCheckoutEnabled"=dword:00000000
+"EdgeWalletEtreeEnabled"=dword:00000000
+"EditFavoritesEnabled"=dword:00000000
+"EnableOnlineRevocationChecks"=dword:00000001
+"EncryptedClientHelloEnabled"=dword:00000001
+"ExperimentationAndConfigurationServiceControl"=dword:00000000
+"FamilySafetySettingsEnabled"=dword:00000000
+"FavoritesBarEnabled"=dword:00000000
+"HideFirstRunExperience"=dword:00000001
+"HttpsOnlyMode"="force_enabled"
+"HubsSidebarEnabled"=dword:00000000
+"InAppSupportEnabled"=dword:00000000
+"LaunchEdgeOnWindowsStartupEnabled"=dword:00000000
+"LocalBrowserDataShareEnabled"=dword:00000000
+"M365LinksAutoOpenCopilotEnabled"=dword:00000000
+"MSAWebSiteSSOUsingThisProfileAllowed"=dword:00000000
+"MicrosoftEdgeInsiderPromotionEnabled"=dword:00000000
+"MicrosoftEditorProofingEnabled"=dword:00000000
+"NetworkServiceSandboxEnabled"=dword:00000001
+"NonRemovableProfileEnabled"=dword:00000000
+"OriginKeyedProcessesEnabled"=dword:00000001
+"PaymentMethodQueryEnabled"=dword:00000000
+"ProcessIsolationEnabled"=dword:00000001
+"QuickSearchShowMiniMenu"=dword:00000000
+"ReadAloudEnabled"=dword:00000000
+"RelatedMatchesCloudServiceEnabled"=dword:00000000
+"RemoteDebuggingAllowed"=dword:00000000
+"RendererAppContainerEnabled"=dword:00000001
+"ResolveNavigationErrorsUseWebService"=dword:00000000
+"RestrictCoreSharingOnRenderer"=dword:00000001
+"SSLErrorOverrideAllowed"=dword:00000000
+"SearchInSidebarEnabled"=dword:00000002
+"SearchSuggestEnabled"=dword:00000000
+"ShareBrowsingHistoryWithCopilotSearchAllowed"=dword:00000000
+"ShowMicrosoftRewards"=dword:00000000
+"ShowRecommendationsEnabled"=dword:00000000
+"SilentPrintingEnabled"=dword:00000000
+"SitePerProcess"=dword:00000001
+"SpeechRecognitionEnabled"=dword:00000000
+"SpellcheckEnabled"=dword:00000000
+"StandaloneHubsSidebarEnabled"=dword:00000000
+"StaticStorageQuotaEnabled"=dword:00000001
+"SuperDragDropEnabled"=dword:00000000
+"SyncDisabled"=dword:00000001
+"TLS13EarlyDataEnabled"=dword:00000000
+;TLSCipherSuiteDenyList -> See "Subkey definitions"
+"TabServicesEnabled"=dword:00000000
+"TextPredictionEnabled"=dword:00000000
+"TrackingPrevention"=dword:00000003
+"TranslateEnabled"=dword:00000000
+"UploadFromPhoneEnabled"=dword:00000000
+"VisualSearchEnabled"=dword:00000000
+"WalletDonationEnabled"=dword:00000000
+"XSLTEnabled"=dword:00000000
+
+;;;
+
+;# Subkey definitions
+;# These need to be defined here due to the way registry files are processed
+;#
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\AutomaticFullscreenBlockedForUrls]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CookiesBlockedForUrls]
+"1"="ntp.msn.com"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CopilotBrowserUseAllowList]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\CopilotBrowserUseBlockList]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\JavaScriptBlockedForUrls]
+"1"="ntp.msn.com" ; make new tab page blank
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\LocalNetworkBlockedForUrls]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\LoopbackNetworkBlockedForUrls]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\NativeMessagingBlocklist]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\RemixDomainBlocklist]
+"1"="*"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\TLSCipherSuiteDenyList]
+"1"="0xc013"
+"2"="0xc014"
+"3"="0x009c"
+"4"="0x009d"
+"5"="0x002f"
+"6"="0x0035"
+
+
+;# Other (not belonging to Edge policy documentation but related or imperative to browser security)
+;# https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/04/access-check-enhancements-to-prevent-unauthorized-disclosure-of-file-paths
+;#
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Policies]
+"EnforceDirectoryChangeNotificationPermissionCheck"=dword:00000001
+
+
+;;;
+;# Resources
+;;;
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-beta-channel
+;# https://github.com/topaz8/windows-edge-policies
+;# https://github.com/TommyTran732/Microsoft-Edge-Policies
+;# edge://policy
+;# edge://version
+;;;

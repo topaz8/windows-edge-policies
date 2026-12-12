@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; our default is SessionOnly, but this will reconfigure the policy to
+; let cookies persist (until you manually delete them)
+; https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/defaultcookiessetting
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DefaultCookiesSetting"=dword:00000001

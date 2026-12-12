@@ -3,72 +3,21 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
 ;"DefaultJavaScriptSetting"=dword:00000002
 ;"DefaultImagesSetting"=dword:00000002
-"ExtensionManifestV2Availability"=dword:00000001
 "VideoCaptureAllowed"=dword:00000000
 "AudioCaptureAllowed"=dword:00000000
 "DefaultNotificationsSetting"=dword:00000002
-;"DefaultSearchProviderEnabled"=dword:00000001
-;"DefaultSearchProviderName"="Google"
-;"DefaultSearchProviderSearchURL"="https://www.google.com/search?q={searchTerms}"
-;"ManagedSearchEngines"="[{\"allow_search_engine_discovery\":false},{\"is_default\":true,\"keyword\":\"google.com\",\"name\":\"Google\",\"search_url\":\"https://www.google.com/search?q={searchTerms}\",\"suggest_url\":\"https://www.google.com/search?q={searchTerms}\"}]"
 "DefaultAutomaticDownloadsSetting"=-
-"DefaultFileSystemReadGuardSetting"=dword:00000002
-"DefaultFileSystemWriteGuardSetting"=dword:00000002
-"DefaultWebUsbGuardSetting"=dword:00000002
-"DefaultClipboardSetting"=dword:00000002
-"DefaultJavaScriptJitSetting"=dword:00000002
 "Disable3DAPIs"=dword:00000000 ; need for maps
-"SmartScreenEnabled"=dword:00000000
-"ScarewareBlockerProtectionEnabled"=dword:00000000
-"TyposquattingCheckerEnabled"=dword:00000000
 "DefaultCookiesSetting"=dword:00000001
 "EditFavoritesEnabled"=dword:00000001
-"NetworkServiceSandboxEnabled"=dword:00000001
-"DnsOverHttpsMode"="automatic"
-"UserFeedbackAllowed"=dword:00000000
-"BuiltInAIAPIsEnabled"=dword:00000000
-;"DefaultBrowserSettingEnabled"=dword:00000001
-"StartupBoostEnabled"=dword:00000000
+"UserFeedbackAllowed"=dword:00000000 ; consider this for main policy file
 "DeveloperToolsAvailability"=dword:00000001
 "SSLErrorOverrideAllowed"=dword:00000001
-"ConfigureShare"=dword:00000000
-"DefaultIdleDetectionSetting"=dword:00000002
-"DefaultPopupsSetting"=dword:00000002
-"UrlDiagnosticDataEnabled"=dword:00000000
-;"FullscreenAllowed"=dword:00000001
-"LaunchEdgeOnWindowsStartupEnabled"=dword:00000000
-"MSAWebSiteSSOUsingThisProfileAllowed"=dword:00000000
-"SearchInSidebarEnabled"=dword:00000000
-"SharedLinksEnabled"=dword:00000000
-;"ShowHistoryThumbnails"=dword:00000000 ; removed from edge policies entirely, its page doesn't exist
-"SpellcheckEnabled"=dword:00000000
-"StandaloneHubsSidebarEnabled"=dword:00000000
-"NewTabPagePrerenderEnabled"=dword:00000000
-"AutoplayAllowed"=dword:00000000
-"BackgroundModeEnabled"=dword:00000000
-"BrowserGuestModeEnabled"=dword:00000000
-"ClickOnceEnabled"=dword:00000000
-;"CredentialProviderPromoEnabled"=dword:00000000 ; not supported on windows
-"M365AuthPopupsInWorkEnabled"=dword:00000000
-"PreferSlowCiphers"="cnsa"
-"PreferSlowKexAlgorithms"="cnsa2"
-"RendererAppContainerEnabled"=dword:00000001
-"BasicAuthOverHttpEnabled"=dword:00000000
-"BlockExternalExtensions"=dword:00000001
-"DisableScreenshots"=dword:00000001
-"ConfigureDoNotTrack"=dword:00000000
-"LocalBrowserDataShareEnabled"=dword:00000000
-
-; makes new tab page entirely blank
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\JavaScriptBlockedForUrls]
-"1"="ntp.msn.com"
+"DefaultSearchProviderEnabled"=dword:00000001
+"DefaultSearchProviderName"="Google"
+"DefaultSearchProviderSearchURL"="https://www.google.com/search?q={searchTerms}"
+"ManagedSearchEngines"="[{\"allow_search_engine_discovery\":false},{\"is_default\":true,\"keyword\":\"google.com\",\"name\":\"Google\",\"search_url\":\"https://www.google.com/search?q={searchTerms}\",\"suggest_url\":\"https://www.google.com/search?q={searchTerms}\"}]"
 
 ; allow ubol for adblocking in yt pwa in separate profile
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallAllowlist]
 "1"="cimighlppcgcoapaliogpjjdehbnofhn"
-
-; this key is false by default, which allows other users or
-; programs to spy on your browsing. we fix that here:
-; https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/04/access-check-enhancements-to-prevent-unauthorized-disclosure-of-file-paths
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Policies]
-"EnforceDirectoryChangeNotificationPermissionCheck"=dword:00000001

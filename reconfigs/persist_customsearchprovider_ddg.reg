@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; these policies enforce your custom search provider across updates.
+; microsoft likes to reset the default search provider to bing on each update,
+; disregarding your previous choice of search provider.
+; note to microsoft: STOP doing this.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DefaultSearchProviderEnabled"=dword:00000001
+"DefaultSearchProviderName"="DuckDuckGo"
+"DefaultSearchProviderSearchURL"="https://duckduckgo.com/?q={searchTerms}"
+"ManagedSearchEngines"="[{\"allow_search_engine_discovery\":false},{\"is_default\":true,\"keyword\":\"duckduckgo.com\",\"name\":\"DuckDuckGo\",\"search_url\":\"https://duckduckgo.com/?q={searchTerms}\",\"suggest_url\":\"https://duckduckgo.com/?q={searchTerms}\"}]"
