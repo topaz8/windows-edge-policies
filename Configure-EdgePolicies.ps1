@@ -223,6 +223,13 @@ function Apply-PolicyReconfigurations {
     # auto downloads
     Ask-Question -Question "Reset Automatic Downloads to default behavior? [y|n]" -ReconfigFile ".\reconfigs\unset_autodownloads.reg"
 
+    # ssl override
+    Ask-Question -Question "By default, continuing from TLS errors is disallowed. Do you want to change this behavior? Use e.g. if you use self signed certs not trusted by your OS, otherwise say n. [y|n]" `
+        -ReconfigFile ".\reconfigs\enable_sslerroverride.reg"
+
+    # screenshots
+    Ask-Question -Question "Enable screenshots? [y|n]" -ReconfigFile ".\reconfigs\enable_screenshots.reg"
+
     # search provider
     Ask-SearchProviderQuestion -Question "Do you want a custom search provider? Your choice will persist between Edge updates. [y|n]"
 }
