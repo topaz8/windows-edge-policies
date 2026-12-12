@@ -187,11 +187,14 @@ function Apply-PolicyReconfigurations {
             '[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]'
         )
 
-        # rewrite custom config file every script run
+        # rewrite custom config file every script run, starting when the user chooses
+        # yes to any question
         # if you have an existing config please move it
+        # also if the user chooses yes to anything, the first
+        # yes will notify the user a config file is being saved for them and where
         if (-not $script:customConfigFileInitialized) {
+            Write-Host "Note: custom config being saved at $customConfigFile"
             Set-Content -Path "$customConfigFile" -Value $regFileHeader
-            # maybe Write-Host here telling user where config file is stored
             $script:customConfigFileInitialized = $true
         }
 
