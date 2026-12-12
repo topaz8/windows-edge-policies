@@ -1,5 +1,5 @@
 # Policy Editing Tips
-Tommy's policies are meant to be applied first. You can then apply my policies if they fit your needs. Should you disagree with a setting or settings, you can always change it or unset it entirely. That can be done a couple of ways. You can either manually edit the policies within the registry editor or you can write your own reg file.
+Should you disagree with a setting or settings, you can always change it or unset it entirely. That can be done a couple of ways. You can either manually edit the policies within the registry editor or you can write your own reg file.
 
 ## Registry Editor
 Open `regedit.exe` as Administrator and navigate to `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge`. This is where all the edge policies are located. From here you can right click a setting, then click either **`Modify...`** to change a setting or `Delete` to unset it entirely. Deleting a value restores that value's default behavior. It does not "turn off" something.
