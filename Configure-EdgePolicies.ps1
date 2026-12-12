@@ -239,3 +239,5 @@ Backup-EdgeHive
 Check-FilesExist
 Apply-BasePolicies
 Apply-PolicyReconfigurations
+
+Write-Host "Please move files in ${env:ProgramData}\RegistryBackups to your user's storage."
