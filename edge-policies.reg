@@ -42,7 +42,8 @@ Windows Registry Editor Version 5.00
 ;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#cast
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
-"EnableMediaRouter"=dword:00000001
+"EdgeDisableDialProtocolForCastDiscovery"=dword:00000001
+"EnableMediaRouter"=dword:00000000
 
 
 ;# Certificate management settings
@@ -73,6 +74,7 @@ Windows Registry Editor Version 5.00
 "DefaultIdleDetectionSetting"=dword:00000002
 "DefaultInsecureContentSetting"=dword:00000002
 "DefaultJavaScriptJitSetting"=dword:00000002
+"DefaultJavaScriptOptimizerSetting"=dword:00000002
 "DefaultLocalFontsSetting"=dword:00000002
 "DefaultPopupsSetting"=dword:00000002
 "DefaultWebBluetoothGuardSetting"=dword:00000002
@@ -141,13 +143,14 @@ Windows Registry Editor Version 5.00
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
 "EnhanceSecurityMode"=dword:00000002
+"EnhanceSecurityModeAllowUserBypass"=dword:00000000
 
 
 ;# Experimentation
 ;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#experimentation
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
-"FeatureFlagOverridesControl"=dword:00000001
+"FeatureFlagOverridesControl"=dword:00000000
 
 
 ;# Extensions
@@ -178,6 +181,7 @@ Windows Registry Editor Version 5.00
 ;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#http-authentication
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"AuthSchemes"="negotiate"
 "BasicAuthOverHttpEnabled"=dword:00000000
 
 
@@ -229,6 +233,9 @@ Windows Registry Editor Version 5.00
 ;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#internet-explorer-mode
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"InternetExplorerIntegrationLevel"=dword:00000000
+"InternetExplorerIntegrationLocalFileAllowed"=dword:00000000
+"InternetExplorerIntegrationReloadInIEModeAllowed"=dword:00000000
 
 
 ;# Kiosk Mode settings
@@ -257,6 +264,7 @@ Windows Registry Editor Version 5.00
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
 ;NativeMessagingBlocklist -> See "Subkey definitions"
+"NativeMessagingUserLevelHosts"=dword:00000000
 
 
 ;# Network settings
@@ -368,9 +376,7 @@ Windows Registry Editor Version 5.00
 ;# https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#scareware-blocker-settings
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
-"ScarewareBlockerBlocksDetectedSitesEnabled"=dword:00000001
 "ScarewareBlockerProtectionEnabled"=dword:00000000
-"ScarewareBlockerSendDetectedSitesToSmartScreenEnabled"=dword:00000001
 
 
 ;# Sleeping tabs settings
@@ -404,6 +410,7 @@ Windows Registry Editor Version 5.00
 ;#
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
 "WebRtcLocalhostIpHandling"="DisableNonProxiedUdp"
+"WebRtcPostQuantumKeyAgreement"=dword:00000001
 
 
 ;# Additional

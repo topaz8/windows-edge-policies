@@ -230,6 +230,9 @@ function Apply-PolicyReconfigurations {
     # screenshots
     Ask-Question -Question "Enable screenshots? [y|n]" -ReconfigFile ".\reconfigs\enable_screenshots.reg"
 
+    # feature flags
+    Ask-Question -Question "Enable feature flags? [y|n]" -ReconfigFile ".\reconfigs\enable_featureflags.reg"
+
     # search provider
     Ask-SearchProviderQuestion -Question "Do you want a custom search provider? Your choice will persist between Edge updates. [y|n]"
 }
