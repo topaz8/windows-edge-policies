@@ -12,13 +12,16 @@ function Check-FilesExist {
         ".\edge-policies.reg",
         ".\reconfigs\enable_bookmarks.reg",
         ".\reconfigs\enable_devtools.reg",
+        ".\reconfigs\enable_featureflags.reg",
         ".\reconfigs\enable_mssync.reg",
+        ".\reconfigs\enable_screenshots.reg",
+        ".\reconfigs\enable_sslerroverride.reg",
         ".\reconfigs\enable_webgl.reg",
         ".\reconfigs\enable_webusb.reg",
         ".\reconfigs\persist_cookies.reg",
-        ".\reconfigs\persist_customsearchprovider_google.reg",
-        ".\reconfigs\persist_customsearchprovider_ddg.reg",
         ".\reconfigs\persist_customsearchprovider_brave.reg",
+        ".\reconfigs\persist_customsearchprovider_ddg.reg",
+        ".\reconfigs\persist_customsearchprovider_google.reg",
         ".\reconfigs\unset_autodownloads.reg"
     )
 
