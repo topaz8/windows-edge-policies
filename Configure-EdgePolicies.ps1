@@ -1,9 +1,20 @@
+$runningUserProfile = ${env:USERPROFILE} -replace "ADMIN_"
+
 function Check-IfAdmin {
     net session *>$null
 
     if ($LASTEXITCODE -ne 0) {
         Write-Host "This script must be run as Administrator."
         exit 1
+    }
+}
+
+function Check-IfRunningUserProfileValid {
+    if (-not (Test-Path -Path $runningUserProfile)) {
+        return $false
+    }
+    else {
+        return $true
     }
 }
 
@@ -45,23 +56,29 @@ function Check-FilesExist {
 
 function Backup-EdgeHive {
     $edgeKey = "HKLM\SOFTWARE\Policies\Microsoft\Edge"
+    $backupDirectory1 = "$runningUserProfile\Desktop"
+    $backupDirectory2 = "${env:ProgramData}\RegistryBackups"
     $backupFileName = "edge_backup_$(Get-Date -Format "yyyyMMdd-HHmmss").reg"
 
-    # i would use the desktop via ${env:USERPROFILE}\Desktop,
-    # but if a system uses administrator protection, it would be inaccessible.
-    # so until i figure out how to reliably save to the running user's Desktop,
-    # lets just use ProgramData\RegistryBackups
-    if (-not (Test-Path -Path ${env:ProgramData}\RegistryBackups)) {
-        try {
-            New-Item -Path ${env:ProgramData} -Name "RegistryBackups" -ItemType Directory -ErrorAction Stop | Out-Null
-        }
-        catch {
-            Write-Host "Failed to create backup directory: $_"
-            exit 1
+    # if a system uses administrator protection, it creates a separate admin profile
+    # on elevation, which is usually "ADMIN_" prepended to your user's username
+    # above we remove the ADMIN_ part of the username. lets try it first,
+    # if it fails we will use ProgramData\RegistryBackups
+    if ($runningUserProfileValid) {
+        $outFile = "$backupDirectory1\$backupFileName"
+    }
+    else {
+        if (-not (Test-Path -Path ${env:ProgramData}\RegistryBackups)) {
+            try {
+                New-Item -Path ${env:ProgramData} -Name "RegistryBackups" -ItemType Directory -ErrorAction Stop | Out-Null
+                $outFile = "$backupDirectory2\$backupFileName"
+            }
+            catch {
+                Write-Host "Failed to create backup directory: $_"
+                exit 1
+            }
         }
     }
-
-    $outFile = "${env:ProgramData}\RegistryBackups\$backupFileName"
 
     # Test-Path is picky about registry paths, this inserts a : after HKLM
     # and reg export is picky that : should not be there
@@ -182,7 +199,18 @@ function Apply-PolicyReconfigurations {
             [string]$ChosenReconfigFile
         )
 
-        $customConfigFile = "${env:ProgramData}\RegistryBackups\custom_edge_policies.reg"
+        # $customConfigFile = "${env:ProgramData}\RegistryBackups\custom_edge_policies.reg"
+
+        # try saving to the running user's desktop first,
+        # if it fails, use ProgramData\RegistryBackups as a fallback
+        if ($runningUserProfileValid) {
+            $saveDirectory = "$runningUserProfile\Desktop"
+            $customConfigFile = "$saveDirectory\custom_edge_policies.reg"
+        }
+        else {
+            $saveDirectory = "${env:ProgramData}\RegistryBackups"
+            $customConfigFile = "$saveDirectory\custom_edge_policies.reg"
+        }
 
         $regFileHeader = @(
             'Windows Registry Editor Version 5.00',
@@ -241,9 +269,13 @@ function Apply-PolicyReconfigurations {
 }
 
 Check-IfAdmin
+$runningUserProfileValid = Check-IfRunningUserProfileValid
 Backup-EdgeHive
 Check-FilesExist
 Apply-BasePolicies
 Apply-PolicyReconfigurations
 
-Write-Host "Please move files in ${env:ProgramData}\RegistryBackups to your user's storage."
+# if this returns false then we used ProgramData\RegistryBackups before
+if (-not ($runningUserProfileValid)) {
+    Write-Host "Please move files in ${env:ProgramData}\RegistryBackups to your user's storage."
+}
