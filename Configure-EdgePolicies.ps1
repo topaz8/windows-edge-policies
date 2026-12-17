@@ -18,6 +18,38 @@ function Check-IfRunningUserProfileValid {
     }
 }
 
+function Set-GlobalFileSavePaths {
+    # this function's goal is to move the backup directory selection \
+    # logic and tests out of other functions, and just have one global \
+    # variable that holds the chosen backup directory.
+    # we can have two possible file / backup save paths
+    # first we check if we can save to the running user's desktop
+    # $runningUserProfile hopefully will contain the running user's username.
+    # we remove 'ADMIN_' from it in case the system is using Administrator \
+    # Protection. either way, we still get the user's username.
+    # the second option is to save to ProgramData\RegistryBackups if the user's \
+    # desktop path is invalid for whatever reason.
+    # in the end, we will have one global variable named fileSavePath.
+
+    $global:runningUserProfileValid = Check-IfRunningUserProfileValid
+
+    if ($runningUserProfileValid) {
+        $global:fileSavePath = "$runningUserProfile\Desktop"
+    }
+    else {
+        if (-not (Test-Path -Path ${env:ProgramData}\RegistryBackups)) {
+            try {
+                New-Item -Path ${env:ProgramData} -Name "RegistryBackups" -ItemType Directory -ErrorAction Stop | Out-Null
+                $global:fileSavePath = "${env:ProgramData}\RegistryBackups"
+            }
+            catch {
+                Write-Host "Failed to create backup directory: $_"
+                exit 1
+            }
+        }
+    }
+}
+
 function Check-FilesExist {
     $items = @(
         ".\edge-policies.reg",
@@ -56,34 +88,12 @@ function Check-FilesExist {
 
 function Backup-EdgeHive {
     $edgeKey = "HKLM\SOFTWARE\Policies\Microsoft\Edge"
-    $backupDirectory1 = "$runningUserProfile\Desktop"
-    $backupDirectory2 = "${env:ProgramData}\RegistryBackups"
     $backupFileName = "edge_backup_$(Get-Date -Format "yyyyMMdd-HHmmss").reg"
-
-    # if a system uses administrator protection, it creates a separate admin profile
-    # on elevation, which is usually "ADMIN_" prepended to your user's username
-    # above we remove the ADMIN_ part of the username. lets try it first,
-    # if it fails we will use ProgramData\RegistryBackups
-    if ($runningUserProfileValid) {
-        $outFile = "$backupDirectory1\$backupFileName"
-    }
-    else {
-        if (-not (Test-Path -Path ${env:ProgramData}\RegistryBackups)) {
-            try {
-                New-Item -Path ${env:ProgramData} -Name "RegistryBackups" -ItemType Directory -ErrorAction Stop | Out-Null
-                $outFile = "$backupDirectory2\$backupFileName"
-            }
-            catch {
-                Write-Host "Failed to create backup directory: $_"
-                exit 1
-            }
-        }
-    }
 
     # Test-Path is picky about registry paths, this inserts a : after HKLM
     # and reg export is picky that : should not be there
     if (Test-Path -Path ($edgeKey.Insert(4, ':'))) {
-        $regOutput = reg export "$edgeKey" "$outFile" /y 2>&1
+        $regOutput = reg export "$edgeKey" "$fileSavePath\$backupFileName" /y 2>&1
         $regExitCode = $LASTEXITCODE
 
         if ($regExitCode -ne 0) {
@@ -93,7 +103,7 @@ function Backup-EdgeHive {
         }
     }
 
-    Write-Host "Backed up Edge registry hive to: $outFile"
+    Write-Host "Backed up Edge registry hive to: $fileSavePath\$backupFileName"
 }
 
 function Apply-BasePolicies {
@@ -199,24 +209,13 @@ function Apply-PolicyReconfigurations {
             [string]$ChosenReconfigFile
         )
 
-        # $customConfigFile = "${env:ProgramData}\RegistryBackups\custom_edge_policies.reg"
-
-        # try saving to the running user's desktop first,
-        # if it fails, use ProgramData\RegistryBackups as a fallback
-        if ($runningUserProfileValid) {
-            $saveDirectory = "$runningUserProfile\Desktop"
-            $customConfigFile = "$saveDirectory\custom_edge_policies.reg"
-        }
-        else {
-            $saveDirectory = "${env:ProgramData}\RegistryBackups"
-            $customConfigFile = "$saveDirectory\custom_edge_policies.reg"
-        }
-
         $regFileHeader = @(
             'Windows Registry Editor Version 5.00',
             '',
             '[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]'
         )
+
+        $customConfigFile = "$fileSavePath\custom_edge_policies.reg"
 
         # rewrite custom config file every script run, starting when the user chooses
         # yes to any question
@@ -269,13 +268,13 @@ function Apply-PolicyReconfigurations {
 }
 
 Check-IfAdmin
-$runningUserProfileValid = Check-IfRunningUserProfileValid
+Set-GlobalFileSavePaths
 Backup-EdgeHive
 Check-FilesExist
 Apply-BasePolicies
 Apply-PolicyReconfigurations
 
-# if this returns false then we used ProgramData\RegistryBackups before
+# if fileSavePath is the fallback ProgramData\RegistryBackups dir
 if (-not ($runningUserProfileValid)) {
-    Write-Host "Please move files in ${env:ProgramData}\RegistryBackups to your user's storage."
+    Write-Host "Please move files in $fileSavePath to your user's storage."
 }
