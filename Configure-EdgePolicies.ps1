@@ -1,5 +1,3 @@
-$runningUserProfile = ${env:USERPROFILE} -replace "ADMIN_"
-
 function Check-IfAdmin {
     net session *>$null
 
@@ -26,11 +24,13 @@ function Set-GlobalFileSavePaths {
     # first we check if we can save to the running user's desktop
     # $runningUserProfile hopefully will contain the running user's username.
     # we remove 'ADMIN_' from it in case the system is using Administrator \
-    # Protection. either way, we still get the user's username.
+    # Protection. also strip .COMPUTERNAME if it is present.
+    # either way, we still get the user's username.
     # the second option is to save to ProgramData\RegistryBackups if the user's \
     # desktop path is invalid for whatever reason.
     # in the end, we will have one global variable named fileSavePath.
 
+    $global:runningUserProfile = ${env:USERPROFILE} -replace "ADMIN_" -replace "\..*"
     $global:runningUserProfileValid = Check-IfRunningUserProfileValid
 
     if ($runningUserProfileValid) {
