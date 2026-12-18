@@ -16,6 +16,32 @@ function Check-IfRunningUserProfileValid {
     }
 }
 
+function Offer-UserList {
+    Write-Host "Please choose your login user"
+
+    $userList = @(Get-LocalUser | Select-Object -ExpandProperty Name)
+
+    $n = 1
+    $userList | ForEach-Object {
+        Write-Host "$n : $_"
+        $n++
+    }
+
+    $userChoiceIsValid = $false
+    do {
+        $choice = (Read-Host "Selection").Trim()
+
+        if ([int]$choice -gt ($n-1) -or [int]$choice -lt 1) {
+            Write-Host "Your choice is invalid. Please try again."
+        }
+        else {
+            $userChoiceIsValid = $true
+        }
+    } while (-not $userChoiceIsValid)
+
+    return $userList[($choice-1)]
+}
+
 function Set-GlobalFileSavePaths {
     # this function's goal is to move the backup directory selection \
     # logic and tests out of other functions, and just have one global \
