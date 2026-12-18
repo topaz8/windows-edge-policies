@@ -7,8 +7,13 @@ function Check-IfAdmin {
     }
 }
 
-function Check-IfRunningUserProfileValid {
-    if (-not (Test-Path -Path $runningUserProfile)) {
+function Check-IfUserProfileValid {
+    param(
+        [Parameter(Mandatory)]
+        [string]$UserProfile
+    )
+
+    if (-not (Test-Path -Path $UserProfile)) {
         return $false
     }
     else {
@@ -16,35 +21,66 @@ function Check-IfRunningUserProfileValid {
     }
 }
 
+function Offer-UserList {
+    Write-Host "Please choose your login user"
+
+    $userList = @(Get-LocalUser | Select-Object -ExpandProperty Name)
+
+    $n = 1
+    $userList | ForEach-Object {
+        Write-Host "$n : $_"
+        $n++
+    }
+
+    $userChoiceIsValid = $false
+    do {
+        $choice = (Read-Host "Selection").Trim()
+
+        if ([int]$choice -gt ($n-1) -or [int]$choice -lt 1) {
+            Write-Host "Your choice is invalid. Please try again."
+        }
+        else {
+            $userChoiceIsValid = $true
+        }
+    } while (-not $userChoiceIsValid)
+
+    return $userList[($choice-1)]
+}
+
 function Set-GlobalFileSavePaths {
-    # this function's goal is to move the backup directory selection \
-    # logic and tests out of other functions, and just have one global \
-    # variable that holds the chosen backup directory.
-    # we can have two possible file / backup save paths
-    # first we check if we can save to the running user's desktop
-    # $runningUserProfile hopefully will contain the running user's username.
-    # we remove 'ADMIN_' from it in case the system is using Administrator \
-    # Protection. also strip .COMPUTERNAME if it is present.
-    # either way, we still get the user's username.
-    # the second option is to save to ProgramData\RegistryBackups if the user's \
-    # desktop path is invalid for whatever reason.
-    # in the end, we will have one global variable named fileSavePath.
+    # try to get running user's profile, we strip 'ADMIN_' and '.COMPUTERNAME$' if \
+    # the system is using Admin Protection. if not, the -replaces doesn't matter
+    # if the path we got is invalid, e.g. if the running user's username is too long \
+    # and Admin Protection truncated it, then we present a list of users on the \
+    # system to choose from. we then try to save to the chosen user's desktop. if for \
+    # some reason that user's profile path is invalid, we will fallback to ProgramData.
 
-    $global:runningUserProfile = ${env:USERPROFILE} -replace "ADMIN_" -replace "\..*"
-    $global:runningUserProfileValid = Check-IfRunningUserProfileValid
+    $runningUserProfile = ${env:USERPROFILE} -replace "ADMIN_" -replace "\..*"
 
-    if ($runningUserProfileValid) {
+    if (Check-IfUserProfileValid -UserProfile "$runningUserProfile") {
         $global:fileSavePath = "$runningUserProfile\Desktop"
     }
     else {
-        if (-not (Test-Path -Path ${env:ProgramData}\RegistryBackups)) {
-            try {
-                New-Item -Path ${env:ProgramData} -Name "RegistryBackups" -ItemType Directory -ErrorAction Stop | Out-Null
-                $global:fileSavePath = "${env:ProgramData}\RegistryBackups"
-            }
-            catch {
-                Write-Host "Failed to create backup directory: $_"
-                exit 1
+        $selectedUser = Offer-UserList
+        # we have to use Resolve-Path because otherwise this prints the path literally later,
+        # so including the \..\ which works but may be confusing to the user
+        $selectedUserProfile = (Resolve-Path "${env:USERPROFILE}\..\$selectedUser").Path
+
+        if (Check-IfUserProfileValid -UserProfile "$selectedUserProfile") {
+            $global:fileSavePath = "$selectedUserProfile\Desktop"
+        }
+        else {
+            if (-not (Test-Path -Path ${env:ProgramData}\RegistryBackups)) {
+                try {
+                    New-Item -Path ${env:ProgramData} -Name "RegistryBackups" -ItemType Directory -ErrorAction Stop | Out-Null
+                    $global:fileSavePath = "${env:ProgramData}\RegistryBackups"
+                    $global:programDataUsed = $true
+                    Write-Host "Failed to get a valid user path. Falling back to ${env:ProgramData}\RegistryBackups"
+                }
+                catch {
+                    Write-Host "Failed to create backup directory: $_"
+                    exit 1
+                }
             }
         }
     }
@@ -274,7 +310,8 @@ Check-FilesExist
 Apply-BasePolicies
 Apply-PolicyReconfigurations
 
-# if fileSavePath is the fallback ProgramData\RegistryBackups dir
-if (-not ($runningUserProfileValid)) {
+if ($programDataUsed) {
     Write-Host "Please move files in $fileSavePath to your user's storage."
 }
+
+Remove-Variable fileSavePath, programDataUsed -Scope Global -ErrorAction SilentlyContinue
